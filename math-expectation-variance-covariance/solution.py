@@ -10,8 +10,8 @@ def expectation(values, probabilities):
         E[X], as a float, from Theory.
     """
     # TODO: Implement E[X] = sum(x_i * P(x_i)) from Theory.
-    values_np = np.array(values)
-    probabilities_np = np.array(probabilities)
+    values_np = np.asarray(values)
+    probabilities_np = np.asarray(probabilities)
     E = np.sum(values_np*probabilities_np)
     return E
 
@@ -24,7 +24,7 @@ def variance(values, probabilities):
         Var(X) = E[(X - E[X])^2], as a float, from Theory.
     """
     # TODO: Implement Var(X) using `expectation`, from Theory.
-    values_np = np.array(values)
+    values_np = np.asarray(values)
     E = expectation(values, probabilities)
     Var = expectation((values_np-E)**2, probabilities)
     return Var
@@ -42,9 +42,9 @@ def pmf_covariance(x_values, y_values, joint_probabilities):
     """
     # TODO: Implement Cov(X, Y) from Theory, using the joint distribution's
     # own marginals for E[X] and E[Y].
-    x_values_np = np.array(x_values)
-    y_values_np = np.array(y_values)
-    joint_probabilities_np = np.array(joint_probabilities)
+    x_values_np = np.asarray(x_values)
+    y_values_np = np.asarray(y_values)
+    joint_probabilities_np = np.asarray(joint_probabilities)
     E_x = expectation(x_values, np.sum(joint_probabilities, axis=1))
     E_y = expectation(y_values, np.sum(joint_probabilities, axis=0))
     Cov = expectation((x_values-E_x).reshape(-1,1)*(y_values-E_y), joint_probabilities)
